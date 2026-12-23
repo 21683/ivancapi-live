@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ivancapi LightPainter</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="intro.css" />
+</head>
+<body>
+  <!-- Pantalla de animación inicial con el logo de Ivancapi -->
+  <div id="intro-screen" class="intro-screen">
+    <canvas id="intro-canvas"></canvas>
+    <p class="intro-word">LIGHTPAINTERS</p>
+  </div>
+
+  <!-- Aplicación principal -->
+  <div id="app">
+    <header class="top-bar">
+      <span class="brand">IVANCAPI LIGHTPAINTER</span>
+      <div id="rec-indicator" class="rec-badge hidden">● GRABANDO</div>
+      <button id="btn-menu" class="icon-btn">⚙ AJUSTES</button>
+    </header>
+
+    <!-- Submenú desplegable -->
+    <aside id="settings-drawer" class="drawer hidden">
+      <div class="drawer-header">
+        <h3>AJUSTES DE CAPTURA</h3>
+        <button id="btn-close-menu" class="close-btn">✕</button>
+      </div>
+      <label class="control-group">
+        <span>Umbral de Luz (Anti-Silueta): <strong id="val-threshold">45%</strong></span>
+        <input type="range" id="input-threshold" min="10" max="95" value="45" />
+        <small>Súbelo si tu cuerpo deja rastro en la foto</small>
+      </label>
+      <label class="control-group">
+        <span>Oscurecer Escena (Exposición): <strong id="val-exposure">100%</strong></span>
+        <input type="range" id="input-exposure" min="20" max="120" value="100" />
+      </label>
+      <label class="control-group">
+        <span>Persistencia del Trazo: <strong id="val-persistence">100%</strong></span>
+        <input type="range" id="input-persistence" min="90" max="100" value="100" />
+      </label>
+    </aside>
+
+    <!-- Visor de cámara + trazas en directo -->
+    <main class="viewport">
+      <video id="camera-video" playsinline autoplay muted class="hidden"></video>
+      <canvas id="output-canvas"></canvas>
+      <div id="placeholder" class="placeholder">
+        <p>Pulsa <strong>ACTIVAR CÁMARA</strong> para empezar</p>
+      </div>
+    </main>
+
+    <!-- Los 5 botones principales -->
+    <footer class="controls">
+      <div class="btn-row">
+        <button id="btn-record" class="btn btn-record" disabled>● GRABAR</button>
+        <button id="btn-stop" class="btn btn-stop hidden">■ DETENER</button>
+        <button id="btn-clear" class="btn btn-secondary" disabled>LIMPIAR</button>
+      </div>
+      <div class="btn-row">
+        <button id="btn-camera" class="btn btn-primary">ACTIVAR CÁMARA</button>
+        <button id="btn-gallery" class="btn btn-secondary">GALERÍA (<span id="gallery-count">0</span>)</button>
+      </div>
+    </footer>
+
+    <!-- Ventana final: Guardar Foto, Vídeo o Ambos -->
+    <div id="export-modal" class="modal hidden">
+      <div class="modal-card">
+        <h3>CAPTURA FINALIZADA</h3>
+        <p>Elige qué quieres guardar en tu dispositivo:</p>
+        <button id="btn-save-both" class="btn btn-success">★ GUARDAR AMBOS (FOTO + VÍDEO)</button>
+        <button id="btn-save-photo" class="btn btn-outline">🖼️ GUARDAR SOLO FOTO FINAL</button>
+        <button id="btn-save-video" class="btn btn-outline">🎬 GUARDAR SOLO VÍDEO</button>
+        <button id="btn-discard" class="btn-text">Cerrar sin descargar</button>
+      </div>
+    </div>
+
+    <!-- Ventana de Galería -->
+    <div id="gallery-modal" class="modal hidden">
+      <div class="modal-card gallery-card">
+        <div class="drawer-header">
+          <h3>MIS CREACIONES</h3>
+          <button id="btn-close-gallery" class="close-btn">✕</button>
+        </div>
+        <div id="gallery-list" class="gallery-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
