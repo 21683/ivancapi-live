@@ -1,5 +1,5 @@
 // CAMBIA ESTE NÚMERO (v1, v2, v3...) CADA VEZ QUE ACTUALICES LA APP EN GITHUB
-const CACHE_VERSION = 'ivancapi-v2';
+const CACHE_VERSION = 'ivancapi-v3';
 
 const ASSETS = [
   './',
