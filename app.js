@@ -156,3 +156,9 @@ btnGallery.addEventListener('click', () => {
   galleryModal.classList.remove('hidden');
 });
 document.getElementById('btn-close-gallery').addEventListener('click', () => galleryModal.classList.add('hidden'));
+// Registro del Service Worker para caché y modo App instalable
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
