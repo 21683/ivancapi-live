@@ -45,6 +45,23 @@ btnCamera.addEventListener('click', async () => {
     });
     video.srcObject = stream;
     await video.play();
+    // Bloqueo de exposición y balance de blancos en el sensor físico (si el móvil lo soporta)
+    const [track] = stream.getVideoTracks();
+    const capabilities = track.getCapabilities ? track.getCapabilities() : {};
+    const advancedConstraints = {};
+    if (capabilities.exposureMode && capabilities.exposureMode.includes('manual')) {
+      advancedConstraints.exposureMode = 'manual';
+    }
+    if (capabilities.whiteBalanceMode && capabilities.whiteBalanceMode.includes('manual')) {
+      advancedConstraints.whiteBalanceMode = 'manual';
+    }
+    if (capabilities.exposureCompensation) {
+      advancedConstraints.exposureCompensation = Math.max(capabilities.exposureCompensation.min, -1.5);
+    }
+    if (Object.keys(advancedConstraints).length > 0) {
+      track.applyConstraints({ advanced: [advancedConstraints] }).catch(() => {});
+    }
+
 
     engine.resize(video.videoWidth || 720, video.videoHeight || 1280);
     placeholder.classList.add('hidden');
